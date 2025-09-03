@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYZZA SPICE - Makanan & Pakaian Berkualitas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2f4858;
+            --accent: #f7931e;
+            --light: #fff8f0;
+            --dark: #2c2c2c;
+            --instagram: #E1306C;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Container untuk seluruh halaman */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Navigasi */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            transition: all 0.4s ease;
+        }
+        
+        nav.scrolled {
+            padding: 10px 50px;
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            padding: 8px 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .login-btn, .cart-btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+        }
+        
+        .login-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .login-btn:hover {
+            background: #e55a2a;
+            transform: translateY(-2px);
+        }
+        
+        .cart-btn {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-btn i {
+            margin-right: 8px;
+        }
+        
+        .cart-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            transition: all 0.3s ease;
+            background-color: var(--dark);
+        }
+        
+        /* Halaman Login */
+        .login-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .login-page.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .login-container {
+            background: white;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.4s ease;
+        }
+        
+        .login-page.active .login-container {
+            transform: scale(1);
+        }
+        
+        .close-login {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+            transition: all 0.3s ease;
+        }
+        
+        .close-login:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-size: 28px;
+        }
+        
+        .login-form .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form label {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            color: #888;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form input:focus {
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .login-form input:focus + label,
+        .login-form input:valid + label {
+            top: -15px;
+            left: 0;
+            font-size: 14px;
+            color: var(--primary);
+        }
+        
+        .login-btn-form {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .login-btn-form:hover {
+            background: #e55a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 90, 42, 0.4);
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 5px;
+            width: auto;
+        }
+        
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .hero-btn {
+            padding: 14px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-btn:hover {
+            background: #e55a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(229, 90, 42, 0.4);
+        }
+        
+        /* Instagram Section */
+        .instagram-section {
+            padding: 80px 10%;
+            text-align: center;
+            background: linear-gradient(to bottom, #f9f9f9, #fff);
+        }
+        
+        .instagram-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .instagram-header i {
+            font-size: 32px;
+            color: var(--instagram);
+            margin-right: 15px;
+        }
+        
+        .instagram-header h2 {
+            font-size: 36px;
+            color: var(--secondary);
+        }
+        
+        .instagram-feed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .instagram-post {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 250px;
+        }
+        
+        .instagram-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .instagram-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .instagram-post:hover img {
+            transform: scale(1.1);
+        }
+        
+        .instagram-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .instagram-post:hover .instagram-overlay {
+            opacity: 1;
+        }
+        
+        .instagram-overlay i {
+            color: white;
+            font-size: 32px;
+        }
+        
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 30px;
+            background: var(--instagram);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .instagram-btn i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .instagram-btn:hover {
+            background: #c13584;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(193, 53, 132, 0.4);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 10%;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .category-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 280px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 20px;
+        }
+        
+        .category-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .category-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 10%;
+            background: #f9f9f9;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .product-content p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .add-to-cart {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--primary);
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 10% 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: white;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                transition: all 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav, nav.scrolled {
+                padding: 15px 20px;
+            }
+            
+            .hero-content h2 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .login-container {
+                width: 90%;
+                padding: 30px;
+            }
+            
+            .instagram-header h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav id="navbar">
+        <div class="logo">
+            <h1>BYZZA <span>SPICE</span></h1>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Kategori</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+        
+        <div class="nav-buttons">
+            <button class="login-btn" id="loginButton">Login</button>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Keranjang</button>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+    
+    <!-- Halaman Login -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="close-login" id="closeLogin"><i class="fas fa-times"></i></div>
+            <h2>Login ke Akun Anda</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <input type="text" required>
+                    <label>Username atau Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="login-btn-form">Login</button>
+                <div class="login-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Ingat saya</label>
+                    </div>
+                    <a href="#" class="forgot-password">Lupa password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Rasa Autentik, Gaya Modern</h2>
+            <p>BYZZA SPICE menghadirkan cita rasa nusantara yang autentik dipadukan dengan gaya modern. Temukan berbagai produk makanan lezat dan pakaian berkualitas untuk melengkapi gaya hidup Anda.</p>
+            <button class="hero-btn">Jelajahi Sekarang</button>
+        </div>
+    </section>
+    
+    <!-- Instagram Section -->
+    <section class="instagram-section" id="instagram">
+        <div class="instagram-header">
+            <i class="fab fa-instagram"></i>
+            <h2>Ikuti Kami di Instagram</h2>
+        </div>
+        
+        <div class="instagram-feed">
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/Resep-Sambal-Rawit-Ayam-Geprek.jpg" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/sambal.jpeg" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/es%20krim.jpg" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/nasi%20campur.jpg" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/ChatGPT%20Image%203%20Sep%202025,%2008.03.58.png" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+            
+            <div class="instagram-post">
+                <img src="file:///C:/Users/BIMA/Downloads/ChatGPT%20Image%203%20Sep%202025,%2008.05.34.png" alt="Instagram Post">
+                <div class="instagram-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+        
+        <a href="https://www.instagram.com/byzza_spice?igsh=YXk3MDZ1b3owMWI4" class="instagram-btn" target="_blank">
+            <i class="fab fa-instagram"></i> Follow @byzza_spice
+        </a>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Kategori Produk</h2>
+        <div class="category-container">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://i.pinimg.com/originals/a6/fb/29/a6fb29e53206b849ae18c5e5db939712.jpg" alt="Ayam Geprek">
+                </div>
+                <div class="category-content">
+                    <h3>Ayam Geprek</h3>
+                    <p>Ayam crispy dengan sambal pedas yang menggugah selera, dibuat dengan bumbu pilihan.</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://image.idntimes.com/post/20240918/2149076156-5f33a6106b7b2abdfec00ff311918826-20d9a452419b22277a2398eff4a33e15.jpg" alt="Sambal Bakar">
+                </div>
+                <div class="category-content">
+                    <h3>Sambal Bakar</h3>
+                    <p>Sambal dengan cita rasa unik hasil pembakaran, memberikan sensasi pedas yang nikmat.</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Es Krim">
+                </div>
+                <div class="category-content">
+                    <h3>Es Krim</h3>
+                    <p>Es krim dengan berbagai varian rasa, cocok untuk menyegarkan hari Anda.</p>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="file:///C:/Users/BIMA/Downloads/ChatGPT%20Image%203%20Sep%202025,%2007.51.05.png" alt="Merchandise">
+                </div>
+                <div class="category-content">
+                    <h3>Merchandise</h3>
+                    <p>Koleksi pakaian dengan desain modern dan nyaman digunakan untuk aktivitas sehari-hari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">Produk Terpopuler</h2>
+        <div class="product-container">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/01/2025/05/10/dz3ej84d-637398007.jpg" alt="Ayam Geprek Original">
+                </div>
+                <div class="product-content">
+                    <h3>Ayam Geprek Original</h3>
+                    <p>Ayam crispy dengan sambal bawang pedas.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 18.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://www.finnafood.com/blog/wp-content/uploads/2022/03/Trik-Bikin-Sambal-Lebih-Pedas.jpg" alt="Sambal Bakar Pedas">
+                </div>
+                <div class="product-content">
+                    <h3>Sambal Bakar Pedas</h3>
+                    <p>Sambal bakar dengan level pedas yang dapat disesuaikan.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 15.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://laurenslatest.com/wp-content/uploads/2020/08/vanilla-ice-cream-5-copy.jpg" alt="Es Krim Vanilla">
+                </div>
+                <div class="product-content">
+                    <h3>Es Krim Vanilla</h3>
+                    <p>Es krim vanilla dengan topping cokelat dan kacang.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 12.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="file:///C:/Users/BIMA/Downloads/ChatGPT%20Image%203%20Sep%202025,%2007.43.54.png" alt="Kaos BYZZA">
+                </div>
+                <div class="product-content">
+                    <h3>Kaos BYZZA Basic</h3>
+                    <p>Kaos cotton comfy dengan desain simple dan nyaman.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 89.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/01/2025/04/26/5e8dz858-4108338770.jpg" alt="Nasi Campur BYZZA">
+                </div>
+                <div class="product-content">
+                    <h3>Nasi Campur BYZZA</h3>
+                    <p>Nasi dengan lauk pauk khas nusantara dan sambal spesial.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 25.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="file:///C:/Users/BIMA/Downloads/ChatGPT%20Image%203%20Sep%202025,%2007.47.49.png" alt="Jaket BYZZA">
+                </div>
+                <div class="product-content">
+                    <h3>Jaket BYZZA Hoodie</h3>
+                    <p>Jaket hoodie dengan bahan tebal dan nyaman untuk cuaca dingin.</p>
+                    <div class="product-price">
+                        <span class="price">Rp 199.000</span>
+                        <button class="add-to-cart"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Tentang BYZZA SPICE</h3>
+                <p>BYZZA SPICE adalah merek yang menghadirkan cita rasa autentik Indonesia dengan sentuhan modern, baik dalam produk makanan maupun fashion.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/byzza_spice?igsh=YXk3MDZ1b3owMWI4" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Link Cepat</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Kategori</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#instagram">Instagram</a></li>
+                    <li><a href="#">Tentang Kami</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Kontak Kami</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Jl. Pesanggrahan, Jakarta Selatan</li>
+                    <li><i class="fas fa-phone"></i> +62 851 5947 4661</li>
+                    <li><i class="fas fa-envelope"></i> byzzaspice@gmail.com</li>
+                    <li><i class="fas fa-clock"></i> Buka setiap hari: 09.00 - 21.00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 BYZZA SPICE. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Toggle Login Page
+        const loginButton = document.getElementById('loginButton');
+        const loginPage = document.getElementById('loginPage');
+        const closeLogin = document.getElementById('closeLogin');
+        
+        loginButton.addEventListener('click', () => {
+            loginPage.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeLogin.addEventListener('click', () => {
+            loginPage.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close login when clicking outside
+        loginPage.addEventListener('click', (e) => {
+            if (e.target === loginPage) {
+                loginPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Form validation
+        const loginForm = document.querySelector('.login-form');
+        
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login berhasil! Selamat datang di BYZZA SPICE.');
+            loginPage.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Add to cart animation
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-plus"></i>';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
